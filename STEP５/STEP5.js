@@ -1,17 +1,20 @@
 //設問１
 //入力と表示
-const input = document.getElementById("textInput");
-const button = document.getElementById("showBtn");
-const output = document.getElementById("output");
-
 button.addEventListener("click", () => {
     const value = input.value;
 
     if (value === "") {
         alert("入力値が空です。");
-    } else {
-        output.textContent = value;
+        return;
     }
+
+    // 表示
+    output.textContent = value;
+
+    // ハイライト
+    output.classList.toggle("highlight");
+
+    // テーブル追加（必要ならここに書く）
 });
 
 //設問２
@@ -70,7 +73,6 @@ button.addEventListener("click", () => {
     // テキスト用
     const tdText = document.createElement("td");
     tdText.textContent = value;
-
     // 削除ボタン用
     const tdBtn = document.createElement("td");
     const deleteBtn = document.createElement("button");
@@ -106,12 +108,15 @@ button.addEventListener("click", () => {
 
 //設問５
 //削除機能
+const tr = document.createElement("tr");
+
+const deleteBtn = document.createElement("button");
+deleteBtn.textContent = "削除";
+
 deleteBtn.addEventListener("click", () => {
-    tr.remove();   // 行削除
+    tr.remove();
+    count--;
 
-    count--;       // カウント減らす
-
-    // 3未満ならボタン復活
     if (count < 3) {
         button.style.display = "inline-block";
     }
@@ -119,15 +124,12 @@ deleteBtn.addEventListener("click", () => {
 
 //設問６
 //テストデータ期限
-count++;
+// 行追加後
+tableBody.appendChild(tr);
 
-if (count >= 4) {
-    button.style.display = "none";
-}
-count--;
-
-if (count < 3) {
-    button.style.display = "inline-block";
+// 最大3件制御
+if (tableBody.children.length > 3) {
+    tableBody.removeChild(tableBody.firstElementChild);
 }
 
 //設問７
